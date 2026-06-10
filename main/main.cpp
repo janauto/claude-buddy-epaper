@@ -7,6 +7,7 @@
 #include "epd_driver.h"
 #include "buddy.h"
 #include "persona.h"
+#include "stats.h"
 
 #define TAG "buddy"
 
@@ -43,6 +44,7 @@ extern "C" void app_main(void) {
     ESP_LOGI(TAG, "Phase 3: persona state machine + demo (~20s/refresh)");
     epd_power_on();
     epd_init();
+    statsInit();
     buddyInit();
 
     uint8_t state = 0;

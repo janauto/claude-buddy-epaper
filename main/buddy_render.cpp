@@ -1,6 +1,7 @@
 #include "buddy.h"
 #include "buddy_common.h"
 #include "epd_driver.h"
+#include "stats.h"
 #include <string.h>
 
 // e-paper reimplementation of the upstream buddy renderer. The 18 species
@@ -82,7 +83,11 @@ static const uint8_t N_SPECIES = sizeof(SPECIES_TABLE) / sizeof(SPECIES_TABLE[0]
 static uint8_t currentSpeciesIdx = 0;
 static uint32_t s_frame = 0;
 
-void buddyInit() { currentSpeciesIdx = 0; s_frame = 0; }
+void buddyInit() {
+    s_frame = 0;
+    uint8_t saved = speciesIdxLoad();
+    currentSpeciesIdx = (saved < N_SPECIES) ? saved : 0;
+}
 void buddySetSpeciesIdx(uint8_t idx) { if (idx < N_SPECIES) currentSpeciesIdx = idx; }
 void buddySetSpecies(const char* name) {
     for (uint8_t i = 0; i < N_SPECIES; i++)
@@ -91,7 +96,10 @@ void buddySetSpecies(const char* name) {
 const char* buddySpeciesName() { return SPECIES_TABLE[currentSpeciesIdx]->name; }
 uint8_t buddySpeciesCount() { return N_SPECIES; }
 uint8_t buddySpeciesIdx() { return currentSpeciesIdx; }
-void buddyNextSpecies() { currentSpeciesIdx = (currentSpeciesIdx + 1) % N_SPECIES; }
+void buddyNextSpecies() {
+    currentSpeciesIdx = (currentSpeciesIdx + 1) % N_SPECIES;
+    speciesIdxSave(currentSpeciesIdx);
+}
 void buddySetPeek(bool peek) { _scale = peek ? 1 : 2; }
 void buddyInvalidate() {}
 void buddyRenderTo(TFT_eSPI*, uint8_t) {}
