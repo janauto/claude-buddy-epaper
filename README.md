@@ -34,6 +34,19 @@ a **single static frame**, redrawn only when the state changes. Shake / face-dow
 
 18 ASCII pet species, ported unmodified from the original.
 
+## Controls (single BOOT button)
+
+A 4-color e-paper full refresh takes ~20s, so the buddy is a "static
+character that changes pose," not an animation. The BOOT button drives
+everything; the LED (GPIO3) gives the instant feedback the panel can't.
+
+| Situation        | BOOT tap            | BOOT hold (>0.8s) |
+| ---------------- | ------------------- | ----------------- |
+| Approval pending | **approve** (`once`)| **deny**          |
+| Otherwise        | next pet species    | —                 |
+
+The LED blinks while an approval is pending. Chosen species persists to NVS.
+
 ## Build & flash
 
 ```bash
